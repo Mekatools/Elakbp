@@ -1,0 +1,16 @@
+# Secrets and local environment overrides (NEVER commit)
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Cloudflare Wrangler local state and logs
+.wrangler/
+
+# Node dependencies (installed automatically in Cloudflare/GitHub cloud when needed)
+node_modules/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.log
