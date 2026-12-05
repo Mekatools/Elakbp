@@ -21,10 +21,36 @@
     "ENVIRONMENT": "production",
     "SITE_TIMEZONE": "Asia/Kolkata"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "elakbp-db",
+      "database_id": "<PASTE_PROD_D1_ID_FROM_STEP_3>"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEDIA",
+      "id": "<PASTE_PROD_KV_ID_FROM_STEP_4>"
+    }
+  ],
   "previews": {
     "vars": {
       "ENVIRONMENT": "preview",
       "SITE_TIMEZONE": "Asia/Kolkata"
-    }
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "elakbp-db-preview",
+        "database_id": "<PASTE_PREVIEW_D1_ID_FROM_STEP_3>"
+      }
+    ],
+    "kv_namespaces": [
+      {
+        "binding": "MEDIA",
+        "id": "<PASTE_PREVIEW_KV_ID_FROM_STEP_4>"
+      }
+    ]
   }
 }
