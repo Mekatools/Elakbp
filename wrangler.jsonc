@@ -6,6 +6,11 @@
   "observability": {
     "enabled": true
   },
+  "triggers": {
+    "crons": [
+      "0 */6 * * *"
+    ]
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -43,7 +48,7 @@
       {
         "binding": "DB",
         "database_name": "elakbp-db-preview",
-        "database_id": "8759af3e-52d0-4d6d-9a58-13c1604ba8f7"
+        "database_id": "<YOUR_ELAKBP_DB_PREVIEW_UUID>"
       }
     ],
     "kv_namespaces": [
