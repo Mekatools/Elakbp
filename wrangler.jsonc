@@ -43,13 +43,13 @@
       {
         "binding": "DB",
         "database_name": "elakbp-db-preview",
-        "database_id": "329a5bc4a09b4710b41d7be52e7be8de"
+        "database_id": "8759af3e-52d0-4d6d-9a58-13c1604ba8f7"
       }
     ],
     "kv_namespaces": [
       {
         "binding": "MEDIA",
-        "id": "<PASTE_PREVIEW_KV_ID_FROM_STEP_4>"
+        "id": "329a5bc4a09b4710b41d7be52e7be8de"
       }
     ]
   }
