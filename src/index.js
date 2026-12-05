@@ -1,6 +1,8 @@
 import { withMiddleware } from "./middleware.js";
 import { jsonOk, jsonError } from "./lib/http.js";
 import { handleAuthRoutes } from "./routes/auth.js";
+import { handlePublicRoutes } from "./routes/public.js";
+import { handleAdminCoreRoutes } from "./routes/admin-core.js";
 import { cleanupSecurityTables } from "./lib/ratelimit.js";
 
 async function handleHealth(env) {
@@ -51,13 +53,26 @@ async function handleHealth(env) {
 
 export default {
   async fetch(request, env, ctx) {
-    return withMiddleware(request, env, ctx, async (req, workerEnv, _ctx, url) => {
+    return withMiddleware(request, env, ctx, async (req, workerEnv, execCtx, url) => {
       if (url.pathname === "/api/health" && req.method === "GET") {
         return handleHealth(workerEnv);
       }
 
+      if (url.pathname.startsWith("/api/public/")) {
+        return handlePublicRoutes(req, workerEnv, execCtx, url);
+      }
+
       if (url.pathname.startsWith("/api/admin/auth/")) {
         return handleAuthRoutes(req, workerEnv, url);
+      }
+
+      if (
+        url.pathname.startsWith("/api/admin/fests") ||
+        url.pathname.startsWith("/api/admin/events") ||
+        url.pathname.startsWith("/api/admin/slots") ||
+        url.pathname.startsWith("/api/admin/announcements")
+      ) {
+        return handleAdminCoreRoutes(req, workerEnv, url);
       }
 
       if (url.pathname.startsWith("/api/")) {
