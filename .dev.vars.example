@@ -1,0 +1,8 @@
+# Example local secrets file for future maintainers running `wrangler dev` on a laptop.
+# Copy this file to `.dev.vars` (which is git-ignored) and NEVER commit real secrets.
+
+SESSION_SECRET=replace-with-64-char-random-hex-for-local-dev-only
+
+# Official Cloudflare Turnstile always-passes testing keys (for localhost only):
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
