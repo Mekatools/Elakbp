@@ -31,7 +31,7 @@
   "kv_namespaces": [
     {
       "binding": "MEDIA",
-      "id": "<PASTE_PROD_KV_ID_FROM_STEP_4>"
+      "id": "4ec2d1ce73e44d25a0078d0fd6cb6725"
     }
   ],
   "previews": {
@@ -43,7 +43,7 @@
       {
         "binding": "DB",
         "database_name": "elakbp-db-preview",
-        "database_id": "<PASTE_PREVIEW_D1_ID_FROM_STEP_3>"
+        "database_id": "329a5bc4a09b4710b41d7be52e7be8de"
       }
     ],
     "kv_namespaces": [
