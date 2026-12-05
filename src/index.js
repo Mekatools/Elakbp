@@ -1,5 +1,7 @@
 import { withMiddleware } from "./middleware.js";
 import { jsonOk, jsonError } from "./lib/http.js";
+import { handleAuthRoutes } from "./routes/auth.js";
+import { cleanupSecurityTables } from "./lib/ratelimit.js";
 
 async function handleHealth(env) {
   let dbOk = false;
@@ -54,11 +56,21 @@ export default {
         return handleHealth(workerEnv);
       }
 
+      if (url.pathname.startsWith("/api/admin/auth/")) {
+        return handleAuthRoutes(req, workerEnv, url);
+      }
+
       if (url.pathname.startsWith("/api/")) {
         return jsonError(404, "NOT_FOUND", "API route not found.");
       }
 
       return workerEnv.ASSETS.fetch(req);
     });
+  },
+
+  async scheduled(_controller, env, ctx) {
+    if (env.DB) {
+      ctx.waitUntil(cleanupSecurityTables(env.DB));
+    }
   }
 };
