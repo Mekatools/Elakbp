@@ -6,6 +6,7 @@ import { handlePublicSubmitRoutes } from "./routes/public-submit.js";
 import { handleAdminCoreRoutes } from "./routes/admin-core.js";
 import { handleAdminExtraRoutes } from "./routes/admin-extra.js";
 import { handleMediaGet, handleMediaUpload } from "./routes/media.js";
+import { handleOverviewPage } from "./routes/overview-ssr.js";
 import { cleanupSecurityTables } from "./lib/ratelimit.js";
 
 async function handleHealth(env) {
@@ -108,6 +109,10 @@ export default {
 
       if (url.pathname.startsWith("/api/")) {
         return jsonError(404, "NOT_FOUND", "API route not found.");
+      }
+
+      if ((url.pathname === "/" || url.pathname === "/index.html") && req.method === "GET") {
+        return handleOverviewPage(req, workerEnv);
       }
 
       return workerEnv.ASSETS.fetch(req);
