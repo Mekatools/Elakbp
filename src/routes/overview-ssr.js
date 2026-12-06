@@ -7,18 +7,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function formatHighlightedTitleHtml(title) {
-  const words = String(title || "Elakbp Campus Fests").trim().split(/\s+/);
-  if (words.length <= 1) {
-    return `<mark class="hl-word">${escapeHtml(words[0] || "Elakbp")}</mark>`;
-  }
-  const last = words[words.length - 1];
-  const targetIdx = /^\d{4}$/.test(last) && words.length >= 2 ? words.length - 2 : words.length - 1;
-  return words
-    .map((w, i) => (i === targetIdx ? `<mark class="hl-word">${escapeHtml(w)}</mark>` : escapeHtml(w)))
-    .join(" ");
-}
-
 function formatRangeInTz(startIso, endIso, timeZone) {
   if (!startIso && !endIso) return "Dates to be announced";
   const fmt = new Intl.DateTimeFormat("en-IN", {
@@ -78,7 +66,7 @@ function computeCountdownTiles(fest, nowMs) {
     return {
       pillClass: "pill pill--live",
       pillText: "Live Now",
-      kickerText: endMs ? "Happening now — ends in" : "Festival live on campus",
+      kickerText: endMs ? "Live now — ends in" : "Festival live on campus",
       days: endMs ? String(Math.floor(remSec / 86400)) : "0",
       hours: endMs ? String(Math.floor((remSec % 86400) / 3600)).padStart(2, "0") : "00",
       mins: endMs ? String(Math.floor((remSec % 3600) / 60)).padStart(2, "0") : "00",
@@ -203,7 +191,7 @@ export async function handleOverviewPage(request, env) {
     })
     .on("#hero-title", {
       element(el) {
-        el.setInnerContent(formatHighlightedTitleHtml(heroHeading), { html: true });
+        el.setInnerContent(heroHeading);
       }
     })
     .on("#hero-tagline", {
@@ -245,7 +233,7 @@ export async function handleOverviewPage(request, env) {
           const src = `/media/${encodeURIComponent(activeFest.poster_key).replace(/%2F/g, "/")}`;
           const w = activeFest.poster_width || 800;
           const h = activeFest.poster_height || 1000;
-          el.setAttribute("class", "ticket-poster-box");
+          el.setAttribute("class", "hero-poster-frame");
           el.setInnerContent(
             `<img class="hero-poster-img" src="${src}" width="${w}" height="${h}" alt="Official festival poster">`,
             { html: true }
