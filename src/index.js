@@ -2,7 +2,10 @@ import { withMiddleware } from "./middleware.js";
 import { jsonOk, jsonError } from "./lib/http.js";
 import { handleAuthRoutes } from "./routes/auth.js";
 import { handlePublicRoutes } from "./routes/public.js";
+import { handlePublicSubmitRoutes } from "./routes/public-submit.js";
 import { handleAdminCoreRoutes } from "./routes/admin-core.js";
+import { handleAdminExtraRoutes } from "./routes/admin-extra.js";
+import { handleMediaGet, handleMediaUpload } from "./routes/media.js";
 import { cleanupSecurityTables } from "./lib/ratelimit.js";
 
 async function handleHealth(env) {
@@ -58,12 +61,27 @@ export default {
         return handleHealth(workerEnv);
       }
 
+      if (url.pathname.startsWith("/media/")) {
+        return handleMediaGet(req, workerEnv, execCtx, url);
+      }
+
+      if (
+        url.pathname === "/api/public/registrations" ||
+        url.pathname === "/api/public/inquiries"
+      ) {
+        return handlePublicSubmitRoutes(req, workerEnv, url);
+      }
+
       if (url.pathname.startsWith("/api/public/")) {
         return handlePublicRoutes(req, workerEnv, execCtx, url);
       }
 
       if (url.pathname.startsWith("/api/admin/auth/")) {
         return handleAuthRoutes(req, workerEnv, url);
+      }
+
+      if (url.pathname === "/api/admin/upload") {
+        return handleMediaUpload(req, workerEnv);
       }
 
       if (
@@ -73,6 +91,19 @@ export default {
         url.pathname.startsWith("/api/admin/announcements")
       ) {
         return handleAdminCoreRoutes(req, workerEnv, url);
+      }
+
+      if (
+        url.pathname.startsWith("/api/admin/council") ||
+        url.pathname.startsWith("/api/admin/gallery") ||
+        url.pathname.startsWith("/api/admin/documents") ||
+        url.pathname.startsWith("/api/admin/registrations") ||
+        url.pathname.startsWith("/api/admin/inquiries") ||
+        url.pathname.startsWith("/api/admin/users") ||
+        url.pathname.startsWith("/api/admin/settings") ||
+        url.pathname.startsWith("/api/admin/audit")
+      ) {
+        return handleAdminExtraRoutes(req, workerEnv, url);
       }
 
       if (url.pathname.startsWith("/api/")) {
