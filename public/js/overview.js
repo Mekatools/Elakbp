@@ -21,6 +21,7 @@ const cdDaysEl = document.getElementById("cd-days");
 const cdHoursEl = document.getElementById("cd-hours");
 const cdMinsEl = document.getElementById("cd-mins");
 const cdSecsEl = document.getElementById("cd-secs");
+const heroLineupPeekEl = document.getElementById("hero-lineup-peek");
 
 const annSection = document.getElementById("announcements-section");
 const annTextEl = document.getElementById("ann-text");
@@ -97,7 +98,7 @@ function updateCountdown() {
     setStatusPill(open ? "open" : "upcoming", open ? "Registrations Open" : "Upcoming");
   } else if (!endMs || nowMs <= endMs) {
     const remSec = endMs ? Math.max(0, Math.floor((endMs - nowMs) / 1000)) : 0;
-    cdKickerEl.textContent = endMs ? "Happening now — ends in" : "Live on campus";
+    cdKickerEl.textContent = endMs ? "Live now — ends in" : "Live on campus";
     setTiles(
       endMs ? String(Math.floor(remSec / 86400)) : "0",
       endMs ? String(Math.floor((remSec % 86400) / 3600)).padStart(2, "0") : "00",
@@ -230,6 +231,24 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) pollAnnouncements();
 });
 
+// ---- Hero Upcoming Lineup Peek ----
+function renderHeroLineupPeek(slots) {
+  if (!heroLineupPeekEl || !slots || !slots.length) return;
+  const items = slots.slice(0, 2).map((s) =>
+    el("a", { href: "/schedule", className: "peek-item" }, [
+      el("div", {}, [
+        el("p", { className: "peek-title", textContent: s.event_title }),
+        el("p", {
+          className: "peek-sub",
+          textContent: `${s.day_label || `Day ${s.day_number}`} · ${s.venue} · ${formatTime(s.starts_at)}`
+        })
+      ]),
+      el("span", { className: `chip chip--${s.category}`, textContent: s.category })
+    ])
+  );
+  heroLineupPeekEl.replaceChildren(...items);
+}
+
 // ---- Count-up numbers once on reveal ----
 function initCountUps() {
   const nums = document.querySelectorAll("[data-count-to]");
@@ -246,7 +265,7 @@ function initCountUps() {
         io.unobserve(targetEl);
         if (!Number.isFinite(goal) || goal <= 0) continue;
         const start = performance.now();
-        const duration = 600;
+        const duration = 550;
         const tick = (now) => {
           const p = Math.min(1, (now - start) / duration);
           targetEl.textContent = String(Math.round(goal * p));
@@ -260,7 +279,7 @@ function initCountUps() {
   nums.forEach((n) => io.observe(n));
 }
 
-// ---- 5-Tile Bento Grid ----
+// ---- 5-Tile Editorial Bento Grid ----
 function renderBento(data) {
   if (!bentoContainer) return;
   const nowMs = syncedNowMs();
@@ -278,9 +297,7 @@ function renderBento(data) {
     el("article", { className: "bento-tile bento-tile--live bento-live reveal" }, [
       el("div", {}, [
         el("span", { className: "bento-label" }, [el("span", { className: "pill-dot" }), "Live now"]),
-        el("h3", {
-          textContent: liveSlot ? liveSlot.event_title : "Stage is warming up"
-        }),
+        el("h3", { textContent: liveSlot ? liveSlot.event_title : "Stage is warming up" }),
         el("p", {
           className: "bento-meta",
           textContent: liveSlot
@@ -294,14 +311,12 @@ function renderBento(data) {
     el("article", { className: "bento-tile bento-tile--tech bento-next reveal reveal-delay-1" }, [
       el("div", {}, [
         el("span", { className: "bento-label" }, [createIcon("clock", 15), "Next up"]),
-        el("h3", {
-          textContent: nextSlot ? nextSlot.event_title : "Full schedule ahead"
-        }),
+        el("h3", { textContent: nextSlot ? nextSlot.event_title : "Full schedule ahead" }),
         el("p", {
           className: "bento-meta",
           textContent: nextSlot
             ? `${nextSlot.day_label || `Day ${nextSlot.day_number}`} · ${nextSlot.venue} · ${formatTime(nextSlot.starts_at)}`
-            : "New timetable slots will show here as soon as they are scheduled."
+            : "New timetable slots will appear here once scheduled."
         })
       ]),
       el("a", { href: "/schedule", className: "bento-link" }, ["See full schedule", createIcon("arrowRight", 16)])
@@ -319,10 +334,10 @@ function renderBento(data) {
       el("a", { href: festLink, className: "bento-link" }, ["Pick your event", createIcon("arrowRight", 16)])
     ]),
 
-    el("article", { className: "bento-tile bento-tile--sun bento-ann reveal reveal-delay-1" }, [
+    el("article", { className: "bento-tile bento-tile--cream bento-ann reveal reveal-delay-1" }, [
       el("div", {}, [
         el("span", { className: "bento-label" }, [createIcon("message", 15), "Latest announcement"]),
-        el("h3", { textContent: topAnn ? (topAnn.severity === "urgent" ? "Heads up!" : "Notice board") : "All quiet for now" }),
+        el("h3", { textContent: topAnn ? (topAnn.severity === "urgent" ? "Heads up" : "Notice board") : "All quiet for now" }),
         el("p", {
           className: "bento-meta",
           textContent: topAnn ? topAnn.message : "Updates from the fest desk appear right here."
@@ -347,7 +362,6 @@ function renderBento(data) {
   bentoContainer.replaceChildren(grid);
 }
 
-// ---- Department Fests Strip ----
 function renderPublishedFests(fests) {
   if (!festsContainer) return;
   if (!fests || !fests.length) {
@@ -381,7 +395,6 @@ function renderPublishedFests(fests) {
   festsContainer.replaceChildren(grid);
 }
 
-// ---- Arch-Framed Council Tribute with Speech Bubble ----
 const BACKDROP_CYCLE = ["cultural", "technical", "sports", "workshops"];
 
 function initialsFor(name) {
@@ -475,7 +488,6 @@ function renderCouncilTribute(members) {
   tributeContainer.replaceChildren(grid);
 }
 
-// Render inline Track Explorer icons
 function hydrateTrackIcons() {
   const map = {
     "track-icon-cultural": "music",
@@ -485,12 +497,12 @@ function hydrateTrackIcons() {
   };
   for (const [id, iconName] of Object.entries(map)) {
     const host = document.getElementById(id);
-    if (host) host.replaceChildren(createIcon(iconName, 22));
+    if (host) host.replaceChildren(createIcon(iconName, 20));
   }
   const dateIcon = document.getElementById("hero-date-icon");
-  if (dateIcon) dateIcon.replaceChildren(createIcon("calendar", 18));
+  if (dateIcon) dateIcon.replaceChildren(createIcon("calendar", 17));
   const pinIcon = document.getElementById("hero-pin-icon");
-  if (pinIcon) pinIcon.replaceChildren(createIcon("pin", 18));
+  if (pinIcon) pinIcon.replaceChildren(createIcon("pin", 17));
 }
 
 hydrateTrackIcons();
@@ -511,6 +523,7 @@ async function loadOverview() {
     resetAnnRotation();
     startAnnPolling();
 
+    renderHeroLineupPeek(data.upcomingSlots || []);
     renderBento(data);
     renderPublishedFests(data.publishedFests || []);
     renderCouncilTribute(data.tributeCouncil || []);
