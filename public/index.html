@@ -4,13 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elakbp — Event &amp; Festival Management Department, KBP College, Vashi</title>
-  <meta name="description" content="Official event and festival portal for KBP College, Vashi.">
+  <meta name="description" content="Official event, schedule, and festival portal for KBP College, Vashi.">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Elakbp — KBP College, Vashi">
+  <meta property="og:title" content="Elakbp — Event &amp; Festival Management Department">
+  <meta property="og:description" content="Explore events, schedules, council members, and archives from KBP College, Vashi.">
+  <meta property="og:url" content="https://elakbp.mekadevelops.workers.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/overview.css">
+  <script src="/js/boot.js"></script>
 </head>
-<body>
-  <main>
-    <h1>Elakbp</h1>
-    <p>Event &amp; Festival Management Department — KBP College, Vashi</p>
-    <p>Platform foundation online. Full site coming in Phase C.</p>
+<body data-nav="overview">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="site-nav"></div>
+  <noscript>
+    <div class="noscript-banner">JavaScript is disabled. Core fest details remain visible below; enable JavaScript for live countdowns and registrations.</div>
+  </noscript>
+
+  <main id="main-content">
+    <div id="overview-root">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid" id="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="pill pill--upcoming" id="hero-status-pill"><span class="pill-dot"></span>Loading</span>
+              <span id="hero-kicker">KBP College, Vashi · Event &amp; Festival Management Department</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">Elakbp — KBP College, Vashi</h1>
+            <p class="hero-tagline" id="hero-tagline">Official portal for campus festivals, technical competitions, sports, workshops, and student council archives.</p>
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <span class="hero-meta-label">Dates:</span>
+                <span id="hero-dates">Dates to be announced</span>
+              </span>
+              <span class="hero-meta-item">
+                <span class="hero-meta-label">Venue:</span>
+                <span id="hero-venue">KBP College, Vashi</span>
+              </span>
+            </div>
+            <div class="countdown-box" id="hero-countdown-box">
+              <span class="countdown-label" id="countdown-label">Status</span>
+              <span class="countdown-value" id="countdown-value">Checking schedule…</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn--primary" id="hero-cta" href="/events">Explore Events</a>
+              <a class="btn btn--secondary" href="/schedule">View Schedule</a>
+            </div>
+          </div>
+          <div class="hero-poster-frame is-hidden" id="hero-poster-wrap"></div>
+        </div>
+      </section>
+
+      <section class="announcements-bar is-hidden" id="announcements-section" aria-label="Department announcements">
+        <div class="container ann-inner">
+          <div class="ann-content">
+            <span class="pill pill--upcoming" id="ann-badge">Notice</span>
+            <p class="ann-text" id="ann-text" aria-live="polite"></p>
+          </div>
+          <div class="ann-controls">
+            <button type="button" class="ann-btn" id="ann-prev" aria-label="Previous announcement">Prev</button>
+            <span class="ann-counter" id="ann-counter">1 / 1</span>
+            <button type="button" class="ann-btn" id="ann-pause" aria-pressed="false">Pause</button>
+            <button type="button" class="ann-btn" id="ann-next" aria-label="Next announcement">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="dept-fests-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <h2 id="dept-fests-heading">Department Festivals</h2>
+              <p class="page-subtitle">Browse active and upcoming festivals hosted by our department, or revisit past editions.</p>
+            </div>
+            <a class="btn btn--secondary" href="/archive">Past Archive</a>
+          </div>
+          <div id="dept-fests-list"></div>
+        </div>
+      </section>
+
+      <section class="band band--alt" aria-labelledby="tribute-heading">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <h2 id="tribute-heading">Leadership &amp; Council Tribute</h2>
+              <p class="page-subtitle">Faculty advisors and senior student council leading KBP College, Vashi festivals.</p>
+            </div>
+            <a class="btn btn--secondary" href="/council">Full Council</a>
+          </div>
+          <div id="tribute-list"></div>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="/js/overview.js"></script>
 </body>
 </html>
