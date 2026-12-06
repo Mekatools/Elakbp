@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-var.woff2") format("woff2-variations");
+}
+
+:root {
+  /* Palette: Apple Minimal */
+  --bg-page: #FFFFFF;
+  --bg-alt: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-muted: #F5F5F7;
+  --border: #D2D2D7;
+  --border-subtle: #E5E5EA;
+
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-active: #005BBF;
+  --link: #0066CC;
+
+  --danger: #D70015;
+  --danger-bg: #FFF2F3;
+  --danger-border: #F5C2C7;
+  --danger-text: #9E0010;
+
+  /* Accessible Status Pills (AA contrast verified) */
+  --pill-live-bg: #E8F7EC;
+  --pill-live-text: #1D6B35;
+  --pill-live-dot: #34C759;
+
+  --pill-closed-bg: #F0F0F2;
+  --pill-closed-text: #515154;
+
+  --pill-upcoming-bg: #FFFFFF;
+  --pill-upcoming-text: #1D1D1F;
+  --pill-upcoming-border: #D2D2D7;
+
+  /* Typography */
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --text-hero: clamp(2.125rem, 4.5vw, 3.5rem);
+  --text-h1: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-h2: clamp(1.375rem, 2.4vw, 1.875rem);
+  --text-h3: clamp(1.125rem, 1.5vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* 8-pt Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Layout & Radii */
+  --container-max: 1120px;
+  --nav-height: 56px;
+  --radius-card: 20px;
+  --radius-thumb: 14px;
+  --radius-input: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Motion */
+  --ease-apple: cubic-bezier(.28, .11, .32, 1);
+  --duration-reveal: 600ms;
+  --duration-ui: 220ms;
+}
