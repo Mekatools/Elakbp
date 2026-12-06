@@ -1,0 +1,38 @@
+name: Fetch Self-Hosted Inter Font
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-inter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download @fontsource-variable/inter Latin WOFF2
+        run: |
+          mkdir -p /tmp/font-pkg public/fonts
+          npm --prefix /tmp/font-pkg install --no-save @fontsource-variable/inter
+          cp /tmp/font-pkg/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 public/fonts/inter-var.woff2
+          ls -lh public/fonts/inter-var.woff2
+
+      - name: Commit font to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/fonts/inter-var.woff2
+          if git diff --cached --quiet; then
+            echo "Font already up to date."
+          else
+            git commit -m "chore: add self-hosted Inter Latin variable WOFF2"
+            git push
+          fi
