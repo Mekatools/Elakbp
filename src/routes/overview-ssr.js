@@ -1,3 +1,24 @@
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatHighlightedTitleHtml(title) {
+  const words = String(title || "Elakbp Campus Fests").trim().split(/\s+/);
+  if (words.length <= 1) {
+    return `<mark class="hl-word">${escapeHtml(words[0] || "Elakbp")}</mark>`;
+  }
+  const last = words[words.length - 1];
+  const targetIdx = /^\d{4}$/.test(last) && words.length >= 2 ? words.length - 2 : words.length - 1;
+  return words
+    .map((w, i) => (i === targetIdx ? `<mark class="hl-word">${escapeHtml(w)}</mark>` : escapeHtml(w)))
+    .join(" ");
+}
+
 function formatRangeInTz(startIso, endIso, timeZone) {
   if (!startIso && !endIso) return "Dates to be announced";
   const fmt = new Intl.DateTimeFormat("en-IN", {
@@ -12,13 +33,16 @@ function formatRangeInTz(startIso, endIso, timeZone) {
   return s || e || "Dates to be announced";
 }
 
-function formatInitialCountdown(fest, nowMs) {
+function computeCountdownTiles(fest, nowMs) {
   if (!fest || !fest.starts_at) {
     return {
       pillClass: "pill pill--upcoming",
       pillText: "Upcoming",
-      label: "Schedule",
-      value: "Dates to be announced"
+      kickerText: "Schedule dates coming soon",
+      days: "--",
+      hours: "--",
+      mins: "--",
+      secs: "--"
     };
   }
   const startMs = Date.parse(fest.starts_at);
@@ -27,37 +51,49 @@ function formatInitialCountdown(fest, nowMs) {
     return {
       pillClass: "pill pill--upcoming",
       pillText: "Upcoming",
-      label: "Schedule",
-      value: "Dates to be announced"
+      kickerText: "Schedule dates coming soon",
+      days: "--",
+      hours: "--",
+      mins: "--",
+      secs: "--"
     };
   }
+
   if (nowMs < startMs) {
     const totalSec = Math.floor((startMs - nowMs) / 1000);
-    const days = Math.floor(totalSec / 86400);
-    const hours = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
-    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-    const secs = String(totalSec % 60).padStart(2, "0");
     const open = fest.registration_status === "open";
     return {
-      pillClass: open ? "pill pill--live" : "pill pill--upcoming",
+      pillClass: open ? "pill pill--open" : "pill pill--upcoming",
       pillText: open ? "Registrations Open" : "Upcoming",
-      label: "Starts in",
-      value: `${days}d ${hours}h ${mins}m ${secs}s`
+      kickerText: "Countdown to kickoff",
+      days: String(Math.floor(totalSec / 86400)),
+      hours: String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0"),
+      mins: String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0"),
+      secs: String(totalSec % 60).padStart(2, "0")
     };
   }
+
   if (!endMs || nowMs <= endMs) {
+    const remSec = endMs ? Math.max(0, Math.floor((endMs - nowMs) / 1000)) : 0;
     return {
       pillClass: "pill pill--live",
       pillText: "Live Now",
-      label: "Live Now",
-      value: "Festival in progress"
+      kickerText: endMs ? "Happening now — ends in" : "Festival live on campus",
+      days: endMs ? String(Math.floor(remSec / 86400)) : "0",
+      hours: endMs ? String(Math.floor((remSec % 86400) / 3600)).padStart(2, "0") : "00",
+      mins: endMs ? String(Math.floor((remSec % 3600) / 60)).padStart(2, "0") : "00",
+      secs: endMs ? String(remSec % 60).padStart(2, "0") : "00"
     };
   }
+
   return {
     pillClass: "pill pill--closed",
     pillText: "Ended",
-    label: "Status",
-    value: "Festival concluded"
+    kickerText: "Festival wrapped — see archive",
+    days: "0",
+    hours: "00",
+    mins: "00",
+    secs: "00"
   };
 }
 
@@ -90,19 +126,22 @@ export async function handleOverviewPage(request, env) {
     }
     activeFest = festRow || null;
   } catch {
-    // Graceful fallback to static HTML shell if D1 is briefly unavailable
+    // Graceful fallback to static HTML shell
   }
 
   const nowIso = new Date().toISOString();
   const nowMs = Date.parse(nowIso);
   const tz = settingsMap.timezone || "Asia/Kolkata";
+  const heroHeading = activeFest
+    ? activeFest.title
+    : `${settingsMap.site_name} Campus Fests`;
   const pageTitle = activeFest
     ? `${activeFest.title} — ${settingsMap.site_name} (${settingsMap.college_name})`
     : `${settingsMap.site_name} — ${settingsMap.dept_name}, ${settingsMap.college_name}`;
   const description = activeFest?.tagline
     ? activeFest.tagline
-    : `Official event, schedule, and festival portal for ${settingsMap.college_name}.`;
-  const cd = formatInitialCountdown(activeFest, nowMs);
+    : `Student-led festivals, competitions, schedules, and memories from ${settingsMap.college_name}.`;
+  const cd = computeCountdownTiles(activeFest, nowMs);
   const origin = new URL(request.url).origin;
 
   const rewriter = new HTMLRewriter()
@@ -159,14 +198,12 @@ export async function handleOverviewPage(request, env) {
     .on("#hero-status-pill", {
       element(el) {
         el.setAttribute("class", cd.pillClass);
-        el.setInnerContent(`<span class="pill-dot"></span>${cd.pillText}`, { html: true });
+        el.setInnerContent(`<span class="pill-dot"></span>${escapeHtml(cd.pillText)}`, { html: true });
       }
     })
     .on("#hero-title", {
       element(el) {
-        el.setInnerContent(
-          activeFest ? activeFest.title : `${settingsMap.site_name} — ${settingsMap.dept_name}`
-        );
+        el.setInnerContent(formatHighlightedTitleHtml(heroHeading), { html: true });
       }
     })
     .on("#hero-tagline", {
@@ -177,7 +214,7 @@ export async function handleOverviewPage(request, env) {
     .on("#hero-dates", {
       element(el) {
         el.setInnerContent(
-          activeFest ? formatRangeInTz(activeFest.starts_at, activeFest.ends_at, tz) : "No active fest right now"
+          activeFest ? formatRangeInTz(activeFest.starts_at, activeFest.ends_at, tz) : "Dates to be announced"
         );
       }
     })
@@ -186,27 +223,19 @@ export async function handleOverviewPage(request, env) {
         el.setInnerContent(activeFest?.venue || settingsMap.college_name);
       }
     })
-    .on("#countdown-label", {
+    .on("#countdown-kicker", {
       element(el) {
-        el.setInnerContent(cd.label);
+        el.setInnerContent(cd.kickerText);
       }
     })
-    .on("#countdown-value", {
-      element(el) {
-        el.setInnerContent(cd.value);
-      }
-    })
+    .on("#cd-days", { element(el) { el.setInnerContent(cd.days); } })
+    .on("#cd-hours", { element(el) { el.setInnerContent(cd.hours); } })
+    .on("#cd-mins", { element(el) { el.setInnerContent(cd.mins); } })
+    .on("#cd-secs", { element(el) { el.setInnerContent(cd.secs); } })
     .on("#hero-cta", {
       element(el) {
         if (activeFest) {
           el.setAttribute("href", `/events?festId=${encodeURIComponent(activeFest.id)}`);
-        }
-      }
-    })
-    .on("#hero-grid", {
-      element(el) {
-        if (activeFest?.poster_key) {
-          el.setAttribute("class", "container hero-grid hero-grid--with-poster");
         }
       }
     })
@@ -216,7 +245,7 @@ export async function handleOverviewPage(request, env) {
           const src = `/media/${encodeURIComponent(activeFest.poster_key).replace(/%2F/g, "/")}`;
           const w = activeFest.poster_width || 800;
           const h = activeFest.poster_height || 1000;
-          el.setAttribute("class", "hero-poster-frame");
+          el.setAttribute("class", "ticket-poster-box");
           el.setInnerContent(
             `<img class="hero-poster-img" src="${src}" width="${w}" height="${h}" alt="Official festival poster">`,
             { html: true }
