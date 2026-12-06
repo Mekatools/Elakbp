@@ -97,12 +97,44 @@ export async function handlePublicRoutes(request, env, ctx, url) {
         ).all()
       ]);
 
+      let upcomingSlots = [];
+      let openEventsCount = 0;
+
+      if (activeFest) {
+        const [slotsRes, openCountRow] = await Promise.all([
+          env.DB.prepare(
+            `SELECT s.id, s.event_id, s.day_number, s.day_label, s.venue, s.starts_at, s.ends_at,
+                    e.title AS event_title, e.category
+             FROM event_slots s
+             JOIN events e ON e.id = s.event_id
+             WHERE s.fest_id = ? AND e.is_published = 1 AND s.ends_at >= ?
+             ORDER BY s.starts_at ASC
+             LIMIT 8`
+          )
+            .bind(activeFest.id, nowIso)
+            .all(),
+          activeFest.registration_status === "open"
+            ? env.DB.prepare(
+                `SELECT COUNT(*) AS cnt FROM events
+                 WHERE fest_id = ? AND is_published = 1 AND registration_mode != 'none'
+                   AND (registration_deadline IS NULL OR registration_deadline > ?)`
+              )
+                .bind(activeFest.id, nowIso)
+                .first()
+            : Promise.resolve({ cnt: 0 })
+        ]);
+        upcomingSlots = slotsRes.results || [];
+        openEventsCount = Number(openCountRow?.cnt || 0);
+      }
+
       return {
         settings,
         activeFest: activeFest || null,
         publishedFests: festsRes.results || [],
         announcements: annRes.results || [],
-        tributeCouncil: councilRes.results || []
+        tributeCouncil: councilRes.results || [],
+        upcomingSlots,
+        openEventsCount
       };
     });
   }
