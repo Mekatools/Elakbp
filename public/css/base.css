@@ -21,7 +21,7 @@ body {
   font-size: var(--text-body);
   line-height: 1.55;
   color: var(--text-ink);
-  background-color: var(--bg-cream);
+  background-color: var(--bg-page);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -57,8 +57,8 @@ h1, h2, h3, h4 {
   margin: 0 0 var(--space-2);
   color: var(--text-ink);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 p {
@@ -93,7 +93,6 @@ p {
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
   font-weight: 700;
-  transition: top 180ms var(--ease-smooth);
 }
 
 .skip-link:focus {
@@ -112,7 +111,7 @@ p {
   font-weight: 600;
 }
 
-/* Layout & Alternating Warm Sections */
+/* Containers & Alternating Editorial Bands */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -127,10 +126,8 @@ p {
 }
 
 .band {
-  position: relative;
-  overflow: hidden;
   padding-block: var(--space-6);
-  background-color: var(--bg-white);
+  background-color: var(--bg-page);
 }
 
 .band--cream {
@@ -138,7 +135,7 @@ p {
 }
 
 .band--alt {
-  background-color: var(--bg-lavender);
+  background-color: var(--bg-tint);
 }
 
 @media (min-width: 768px) {
@@ -148,10 +145,8 @@ p {
 }
 
 .page-header {
-  position: relative;
-  overflow: hidden;
   padding-block: var(--space-5) var(--space-4);
-  background-color: var(--bg-lavender);
+  background-color: var(--bg-cream);
   border-bottom: 1px solid var(--border);
 }
 
@@ -166,7 +161,7 @@ p {
   margin-bottom: 0;
 }
 
-/* Sticky Frosted Navigation */
+/* Editorial Sticky Navigation */
 #site-nav {
   position: sticky;
   top: 0;
@@ -177,14 +172,14 @@ p {
 .site-header {
   height: var(--nav-height);
   border-bottom: 1px solid var(--border);
-  background-color: rgba(255, 250, 243, 0.86);
+  background-color: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
   .site-header {
-    background-color: var(--bg-cream);
+    background-color: #FFFFFF;
   }
 }
 
@@ -199,51 +194,49 @@ p {
 .nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--text-ink);
-  font-weight: 800;
-  font-size: 1.125rem;
-  letter-spacing: -0.02em;
   min-height: 44px;
 }
 
 .nav-brand:hover {
-  color: var(--indigo);
   text-decoration: none;
 }
 
-.nav-brand-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--indigo);
+/* Crisp Editorial Wordmark Badge */
+#nav-site-name {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: var(--text-ink);
   color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 800;
-  position: relative;
-  flex-shrink: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  line-height: 1;
 }
 
 .nav-brand-sub {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-muted);
+  padding: 6px 10px;
+  background-color: var(--bg-tint);
+  border-radius: 6px;
   display: none;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 560px) {
   .nav-brand-sub {
-    display: inline;
+    display: inline-block;
   }
 }
 
 .nav-links {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -259,37 +252,36 @@ p {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--text-ink);
-  transition: background-color 180ms var(--ease-smooth), transform var(--duration-pop) var(--ease-pop);
+  color: var(--text-muted);
+  transition: color 180ms var(--ease-smooth), background-color 180ms var(--ease-smooth);
 }
 
 .nav-link:hover {
-  background-color: var(--bg-lavender);
-  color: var(--indigo);
+  color: var(--text-ink);
+  background-color: var(--bg-tint);
   text-decoration: none;
-  transform: translateY(-1px);
 }
 
 .nav-link[aria-current="page"] {
-  background-color: var(--indigo);
-  color: #FFFFFF;
+  color: var(--text-ink);
+  background-color: var(--bg-tint);
+  font-weight: 700;
 }
 
 .nav-menu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   min-width: 44px;
   min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--text-ink);
+  border: 1px solid var(--border-hover);
   border-radius: var(--radius-pill);
-  background: var(--bg-white);
+  background: var(--bg-page);
   color: var(--text-ink);
   font-family: inherit;
   font-size: var(--text-sm);
@@ -308,14 +300,14 @@ p {
   position: fixed;
   inset: 0;
   z-index: 140;
-  background-color: rgba(27, 27, 58, 0.38);
+  background-color: rgba(20, 20, 43, 0.36);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
   .drawer-backdrop {
-    background-color: rgba(27, 27, 58, 0.72);
+    background-color: rgba(20, 20, 43, 0.72);
   }
 }
 
@@ -330,7 +322,7 @@ p {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  background-color: rgba(255, 250, 243, 0.94);
+  background-color: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-left: 1px solid var(--border);
@@ -339,7 +331,7 @@ p {
 
 @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
   .mobile-drawer {
-    background-color: var(--bg-cream);
+    background-color: #FFFFFF;
   }
 }
 
@@ -356,8 +348,8 @@ p {
   min-height: 44px;
   padding: 0 14px;
   border-radius: var(--radius-pill);
-  border: 2px solid var(--text-ink);
-  background: var(--bg-white);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-page);
   color: var(--text-ink);
   font-family: inherit;
   font-size: var(--text-sm);
@@ -371,102 +363,93 @@ p {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .drawer-link {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+  border-radius: var(--radius-input);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-ink);
 }
 
 .drawer-link[aria-current="page"] {
-  background-color: var(--indigo);
+  background-color: var(--text-ink);
   color: #FFFFFF;
 }
 
-/* Tactile Campus Cards */
+/* Tactile Editorial Cards */
 .card {
-  background-color: var(--bg-white);
+  background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
   padding: var(--space-3);
-  transition: transform var(--duration-pop) var(--ease-pop), box-shadow 200ms var(--ease-smooth);
+  transition: transform 200ms var(--ease-smooth), box-shadow 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
 }
 
 .card--interactive:hover {
-  transform: translateY(-3px) scale(1.01);
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
   box-shadow: var(--shadow-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card--interactive:hover,
-  .nav-link:hover {
+  .card--interactive:hover {
     transform: none;
   }
 }
 
-/* Buttons: Primary Indigo + Secondary White with 2px Ink Outline */
+/* Confident Pill Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 11px 22px;
+  padding: 11px 24px;
   border-radius: var(--radius-pill);
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 180ms var(--ease-smooth),
-              color 180ms var(--ease-smooth),
-              transform var(--duration-pop) var(--ease-pop);
+  transition: background-color 180ms var(--ease-smooth), color 180ms var(--ease-smooth), border-color 180ms var(--ease-smooth), transform 140ms var(--ease-smooth);
 }
 
 .btn:hover {
   text-decoration: none;
-  transform: translateY(-1px);
 }
 
 .btn:active {
   transform: scale(0.97);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn:hover,
-  .btn:active {
-    transform: none;
-  }
-}
-
 .btn--primary {
-  background-color: var(--indigo);
+  background-color: var(--text-ink);
   color: #FFFFFF;
 }
 
 .btn--primary:hover {
-  background-color: var(--indigo-hover);
+  background-color: var(--indigo);
   color: #FFFFFF;
 }
 
 .btn--secondary {
-  background-color: var(--bg-white);
+  background-color: var(--bg-page);
   color: var(--text-ink);
-  border-color: var(--text-ink);
+  border-color: var(--border-hover);
 }
 
 .btn--secondary:hover {
-  background-color: var(--bg-lavender);
+  background-color: var(--bg-tint);
+  border-color: var(--text-ink);
   color: var(--text-ink);
 }
 
@@ -481,23 +464,25 @@ p {
   transform: none;
 }
 
-/* Category Chips (Ink text on bright color fill) */
+/* Refined Category Chips */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
   font-weight: 700;
   color: var(--text-ink);
-  line-height: 1.2;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  line-height: 1.25;
 }
 
-.chip--cultural { background-color: var(--cat-cultural); }
-.chip--technical { background-color: var(--cat-technical); }
-.chip--sports { background-color: var(--cat-sports); }
-.chip--workshops { background-color: var(--cat-workshops); }
+.chip--cultural { background-color: var(--cat-cultural-bg); border-color: #FECDD3; color: #9F1239; }
+.chip--technical { background-color: var(--cat-technical-bg); border-color: #BAE6FD; color: #075985; }
+.chip--sports { background-color: var(--cat-sports-bg); border-color: #FDE68A; color: #92400E; }
+.chip--workshops { background-color: var(--cat-workshops-bg); border-color: #99F6E4; color: #115E59; }
 
 /* Status Pills */
 .pill {
@@ -533,8 +518,8 @@ p {
 }
 
 .pill-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: currentColor;
   flex-shrink: 0;
@@ -542,7 +527,7 @@ p {
 
 @media (prefers-reduced-motion: no-preference) {
   .pill--live .pill-dot {
-    animation: pulse-dot 1.4s ease-in-out infinite;
+    animation: pulse-dot 1.5s ease-in-out infinite;
   }
 }
 
@@ -574,8 +559,8 @@ p {
   font-family: inherit;
   font-size: var(--text-body);
   color: var(--text-ink);
-  background-color: var(--bg-white);
-  border: 2px solid var(--border);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-hover);
   border-radius: var(--radius-input);
 }
 
@@ -596,49 +581,24 @@ p {
   font-weight: 700;
 }
 
-/* Decorative background shapes (max 3 per section, drift >= 20s) */
-.deco-shape {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .deco-drift-a { animation: drift-a 24s ease-in-out infinite; }
-  .deco-drift-b { animation: drift-b 28s ease-in-out infinite; }
-}
-
-@keyframes drift-a {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(12px, -14px) rotate(6deg); }
-}
-
-@keyframes drift-b {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(-14px, 10px) rotate(-8deg); }
-}
-
-/* Sliding Pill Filter Bar */
+/* Filter Pill Tabs */
 .pill-tabs {
-  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 6px;
-  background-color: var(--bg-white);
+  padding: 5px;
+  background-color: var(--bg-tint);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
 }
 
 .pill-tab {
-  position: relative;
-  z-index: 1;
-  min-height: 44px;
-  padding: 8px 16px;
+  min-height: 40px;
+  padding: 7px 16px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--text-ink);
+  color: var(--text-muted);
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -648,7 +608,7 @@ p {
 
 .pill-tab[aria-pressed="true"],
 .pill-tab[aria-selected="true"] {
-  background-color: var(--indigo);
+  background-color: var(--text-ink);
   color: #FFFFFF;
 }
 
@@ -660,10 +620,10 @@ p {
 }
 
 .skeleton-card {
-  height: 180px;
+  height: 170px;
   border-radius: var(--radius-card);
   border: 1px solid var(--border);
-  background: linear-gradient(90deg, #EFEBF9 25%, #F8F5FF 50%, #EFEBF9 75%);
+  background: linear-gradient(90deg, #F3F1F9 25%, #FAF9FD 50%, #F3F1F9 75%);
   background-size: 200% 100%;
 }
 
@@ -679,7 +639,7 @@ p {
 }
 
 .state-box {
-  background-color: var(--bg-white);
+  background-color: var(--bg-page);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: var(--space-4);
@@ -692,40 +652,39 @@ p {
   color: var(--pill-live-text);
 }
 
-/* Dialog Pop-In */
 dialog.fest-dialog {
   width: min(640px, 94vw);
   max-height: 88vh;
-  border: 2px solid var(--text-ink);
+  border: 1px solid var(--border-hover);
   border-radius: var(--radius-card);
   padding: 0;
-  background: var(--bg-white);
+  background: var(--bg-page);
   color: var(--text-ink);
   box-shadow: var(--shadow-md);
 }
 
 dialog.fest-dialog::backdrop {
-  background: rgba(27, 27, 58, 0.45);
+  background: rgba(20, 20, 43, 0.48);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog.fest-dialog[open] {
-    animation: dialog-pop 200ms var(--ease-pop);
+    animation: dialog-pop 200ms var(--ease-smooth);
   }
 }
 
 @keyframes dialog-pop {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
 }
 
-/* Scroll-to-reveal (hidden ONLY when html.js AND reduced-motion is no-preference) */
+/* Scroll-to-reveal */
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
     transition: opacity var(--duration-reveal) var(--ease-smooth),
                 transform var(--duration-reveal) var(--ease-smooth);
   }
@@ -739,7 +698,6 @@ dialog.fest-dialog::backdrop {
   html.js .reveal-delay-2 { transition-delay: 120ms; }
 }
 
-/* Inline SVG Icon alignment */
 .ui-icon {
   display: inline-block;
   flex-shrink: 0;
@@ -749,7 +707,7 @@ dialog.fest-dialog::backdrop {
 /* Footer */
 #site-footer {
   min-height: 184px;
-  background-color: var(--bg-lavender);
+  background-color: var(--bg-cream);
   border-top: 1px solid var(--border);
 }
 
