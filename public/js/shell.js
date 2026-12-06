@@ -230,7 +230,6 @@ function buildNav(activeKey, siteMeta) {
     el("nav", { className: "container nav-inner", "aria-label": "Primary" }, [brand, list, menuBtn])
   );
 
-  // Mobile drawer + backdrop
   const backdrop = el("div", { className: "drawer-backdrop is-hidden", id: "drawer-backdrop" });
   const closeBtn = el("button", {
     type: "button",
@@ -356,7 +355,6 @@ function buildFooter(siteMeta) {
         ])
       ]),
       el("p", {
-        style: "",
         className: "footer-admin-link",
         textContent: `© ${year} ${siteMeta.college_name}. Built for fast mobile access.`
       })
