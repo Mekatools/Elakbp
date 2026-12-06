@@ -1,4 +1,4 @@
-name: Fetch Self-Hosted Inter Font
+name: Fetch Self-Hosted Font
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  fetch-inter:
+  fetch-font:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,21 +18,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Download @fontsource-variable/inter Latin WOFF2
+      - name: Download @fontsource-variable/plus-jakarta-sans Latin WOFF2
         run: |
           mkdir -p /tmp/font-pkg public/fonts
-          npm --prefix /tmp/font-pkg install --no-save @fontsource-variable/inter
-          cp /tmp/font-pkg/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 public/fonts/inter-var.woff2
-          ls -lh public/fonts/inter-var.woff2
+          npm --prefix /tmp/font-pkg install --no-save @fontsource-variable/plus-jakarta-sans
+          cp /tmp/font-pkg/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2 public/fonts/plus-jakarta-sans.woff2
+          git rm -f --ignore-unmatch public/fonts/inter-var.woff2
+          ls -lh public/fonts/plus-jakarta-sans.woff2
 
       - name: Commit font to repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/fonts/inter-var.woff2
+          git add public/fonts/plus-jakarta-sans.woff2
           if git diff --cached --quiet; then
             echo "Font already up to date."
           else
-            git commit -m "chore: add self-hosted Inter Latin variable WOFF2"
+            git commit -m "chore: switch self-hosted font to Plus Jakarta Sans variable WOFF2"
             git push
           fi
