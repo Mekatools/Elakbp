@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elakbp — Event &amp; Festival Management Department, KBP College, Vashi</title>
   <meta name="description" content="Student-led festivals, competitions, schedules, and memories from KBP College, Vashi.">
-  <meta name="theme-color" content="#FFFAF3">
+  <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elakbp — KBP College, Vashi">
   <meta property="og:title" content="Elakbp — Event &amp; Festival Management Department">
@@ -29,48 +29,36 @@
   <main id="main-content">
     <div id="overview-root">
       <section class="hero" aria-labelledby="hero-title">
-        <!-- 3 flat decorative shapes behind hero text -->
-        <svg class="deco-shape hero-shape-sun deco-drift-a" viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="10" y="10" width="80" height="80" rx="22" fill="#FFC93C" transform="rotate(12 50 50)"/>
-        </svg>
-        <svg class="deco-shape hero-shape-coral deco-drift-b" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="44" fill="#FF5A5F"/>
-        </svg>
-        <svg class="deco-shape hero-shape-ring deco-drift-a" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="36" fill="none" stroke="#4338CA" stroke-width="14"/>
-        </svg>
-
-        <div class="container hero-content-wrap">
-          <div class="hero-grid">
-            <div>
-              <div class="hero-kicker">
-                <span class="pill pill--upcoming" id="hero-status-pill"><span class="pill-dot"></span>Loading</span>
-                <span id="hero-kicker">KBP College, Vashi · Event &amp; Festival Management Department</span>
-              </div>
-              <h1 class="hero-title" id="hero-title">Elakbp Campus <mark class="hl-word">Fests</mark></h1>
-              <p class="hero-tagline" id="hero-tagline">Student-led festivals, competitions, schedules, and campus memories at KBP College, Vashi.</p>
-              <div class="hero-actions">
-                <a class="btn btn--primary" id="hero-cta" href="/events">Pick your event</a>
-                <a class="btn btn--secondary" href="/schedule">Jump to schedule</a>
-              </div>
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="pill pill--upcoming" id="hero-status-pill"><span class="pill-dot"></span>Loading</span>
+              <span id="hero-kicker">KBP College, Vashi · Event &amp; Festival Dept</span>
             </div>
+            <h1 class="hero-title" id="hero-title">Elakbp Campus Fests</h1>
+            <p class="hero-tagline" id="hero-tagline">Student-led festivals, competitions, schedules, and campus memories at KBP College, Vashi.</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" id="hero-cta" href="/events">Explore upcoming events</a>
+              <a class="btn btn--secondary" href="/schedule">View schedule</a>
+            </div>
+            <div class="hero-inline-meta">
+              <span class="hero-meta-item">
+                <span id="hero-date-icon"></span>
+                <span id="hero-dates">Dates to be announced</span>
+              </span>
+              <span class="hero-meta-item">
+                <span id="hero-pin-icon"></span>
+                <span id="hero-venue">KBP College, Vashi</span>
+              </span>
+            </div>
+          </div>
 
-            <aside class="stage-pass" aria-label="Festival pass & live countdown">
-              <div class="stage-pass-head">
-                <span class="stage-pass-tag">Campus Stage Pass</span>
+          <aside class="hero-showcase" aria-label="Festival countdown & upcoming highlights">
+            <div class="stage-card">
+              <div class="stage-card-head">
+                <span class="stage-kicker" id="countdown-kicker">Countdown to kickoff</span>
                 <span class="chip chip--technical">KBP Vashi</span>
               </div>
-              <div class="stage-pass-meta">
-                <div class="stage-pass-row">
-                  <span id="hero-date-icon"></span>
-                  <span id="hero-dates">Dates to be announced</span>
-                </div>
-                <div class="stage-pass-row">
-                  <span id="hero-pin-icon"></span>
-                  <span id="hero-venue">KBP College, Vashi</span>
-                </div>
-              </div>
-              <span class="countdown-kicker" id="countdown-kicker">Countdown to kickoff</span>
               <div class="countdown-grid" id="hero-countdown-box">
                 <div class="cd-tile"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">Days</span></div>
                 <div class="cd-tile"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">Hours</span></div>
@@ -78,8 +66,9 @@
                 <div class="cd-tile"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit">Secs</span></div>
               </div>
               <div class="is-hidden" id="hero-poster-wrap"></div>
-            </aside>
-          </div>
+            </div>
+            <div class="hero-lineup-peek" id="hero-lineup-peek"></div>
+          </aside>
         </div>
       </section>
 
@@ -102,10 +91,10 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <h2 id="pulse-heading">Campus pulse right now</h2>
+              <h2 id="pulse-heading">Happening across campus</h2>
               <p class="page-subtitle">Live stage updates, open registrations, and what is kicking off next.</p>
             </div>
-            <a class="btn btn--secondary" href="/events">Jump in</a>
+            <a class="btn btn--secondary" href="/events">All events</a>
           </div>
           <div id="bento-container"></div>
         </div>
@@ -115,10 +104,10 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <h2 id="tracks-heading">Pick your track</h2>
-              <p class="page-subtitle">Four festival wings across culture, tech, sports, and hands-on workshops.</p>
+              <h2 id="tracks-heading">Explore by track</h2>
+              <p class="page-subtitle">Four festival wings across culture, technology, sports, and workshops.</p>
             </div>
-            <a class="btn btn--secondary" href="/archive">Past memories</a>
+            <a class="btn btn--secondary" href="/archive">Past archive</a>
           </div>
           <div class="track-grid">
             <a class="track-card track-card--cultural reveal" href="/events?category=cultural">
